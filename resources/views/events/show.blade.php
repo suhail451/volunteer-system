@@ -66,7 +66,7 @@
                 </div>
             </div>
             <div class="progress mt-2" style="height: 6px;">
-                <div class="progress-bar {{ $isFull ? 'bg-danger' : 'bg-success' }}" style="width: {{ $percent }}%"></div>
+                <div class="progress-bar {{ $isFull ? 'bg-danger' : 'bg-success' }}" @style(['width: ' . $percent . '%'])></div>
             </div>
 
             @auth
