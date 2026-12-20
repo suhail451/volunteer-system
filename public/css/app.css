@@ -1,0 +1,7 @@
+.card { border-radius: 0.75rem; }
+.table > :not(caption) > * > * { vertical-align: middle; }
+.slot-count { font-variant-numeric: tabular-nums; }
+@media print {
+    nav, footer, .no-print { display: none !important; }
+    body { background: #fff !important; }
+}
