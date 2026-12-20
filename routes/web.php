@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\Admin\EventRoleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Middleware\EnsureUserIsAdmin;
@@ -16,7 +18,7 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
-/* ---------- Module B: events and roles (added next) ---------- */
+/* ---------- Module B: public events (added in the next step) ---------- */
 
 /* ---------- Module C: signups (added later) ---------- */
 
@@ -26,4 +28,11 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('admin.')->group(function () {
     // Temporary placeholder, replaced by the real dashboard later
     Route::get('/', fn () => 'Admin area works')->name('dashboard');
+
+    // Events: list, create, save, show, edit, update, delete
+    Route::resource('events', AdminEventController::class);
+
+    // Roles inside an event: add and delete only
+    Route::post('events/{event}/roles', [EventRoleController::class, 'store'])->name('events.roles.store');
+    Route::delete('roles/{role}', [EventRoleController::class, 'destroy'])->name('roles.destroy');
 });
