@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\EventRoleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\SignupController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -18,9 +20,16 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
-/* ---------- Module B: public events (added in the next step) ---------- */
+/* ---------- Module B: public events ---------- */
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
 
-/* ---------- Module C: signups (added later) ---------- */
+/* ---------- Module C: signups ---------- */
+Route::middleware('auth')->group(function () {
+    Route::get('/my', [SignupController::class, 'activity'])->name('my.activity');
+    Route::post('/roles/{role}/signup', [SignupController::class, 'store'])->name('signups.store');
+    Route::delete('/signups/{signup}', [SignupController::class, 'destroy'])->name('signups.destroy');
+});
 
 /* ---------- Module D: certificates and verification (added later) ---------- */
 

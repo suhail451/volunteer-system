@@ -9,7 +9,7 @@
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('events*') ? 'active' : '' }}" href="{{ url('/events') }}">Events</a>
+                    <a class="nav-link {{ request()->is('events*') ? 'active' : '' }}" href="{{ route('events.index') }}">Events</a>
                 </li>
 
                 @auth
@@ -25,10 +25,7 @@
                         </li>
                     @else
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->is('my/signups*') ? 'active' : '' }}" href="{{ url('/my/signups') }}">My signups</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('my/certificates*') ? 'active' : '' }}" href="{{ url('/my/certificates') }}">My certificates</a>
+                            <a class="nav-link {{ request()->is('my*') ? 'active' : '' }}" href="{{ route('my.activity') }}">My activity</a>
                         </li>
                     @endif
                 @endauth
