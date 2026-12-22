@@ -118,7 +118,7 @@ All demo accounts use the password `password`.
 - [x] Authentication, roles and admin guard
 - [x] Events and roles (admin)
 - [x] Volunteer signup, waitlist and overlap check
-- [ ] Attendance and hours
+- [x] Attendance and hours
 - [ ] Certificates and public verification
 - [ ] Dashboards and reports
 - [ ] Tests and deployment plan
