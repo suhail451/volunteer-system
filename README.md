@@ -120,5 +120,5 @@ All demo accounts use the password `password`.
 - [x] Volunteer signup, waitlist and overlap check
 - [x] Attendance and hours
 - [x] Certificates and public verification
-- [ ] Dashboards and reports
-- [ ] Tests and deployment plan
+- [x] Dashboards and reports
+- [x] Tests and deployment plan
