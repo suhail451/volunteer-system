@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AttendanceController;
+use App\Http\Controllers\Admin\CertificateController as AdminCertificateController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\EventRoleController;
 use App\Http\Controllers\Auth\LoginController;
@@ -32,7 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/signups/{signup}', [SignupController::class, 'destroy'])->name('signups.destroy');
 });
 
-/* ---------- Module D: certificates and verification (added later) ---------- */
+/* ---------- Module D: volunteer certificate page and public verify (added later) ---------- */
 
 /* ---------- Admin area (admin only) ---------- */
 Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('admin.')->group(function () {
@@ -49,4 +50,8 @@ Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('ad
     // Attendance: see an event's confirmed volunteers, save times for one volunteer
     Route::get('events/{event}/attendance', [AttendanceController::class, 'index'])->name('events.attendance');
     Route::post('signups/{signup}/attendance', [AttendanceController::class, 'store'])->name('signups.attendance');
+
+    // Certificates: pick an event, issue certificates by the hours rule
+    Route::get('certificates', [AdminCertificateController::class, 'index'])->name('certificates.index');
+    Route::post('events/{event}/certificates/{user}', [AdminCertificateController::class, 'store'])->name('certificates.store');
 });
