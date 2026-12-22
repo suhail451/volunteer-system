@@ -13,7 +13,7 @@
         <span class="badge text-bg-{{ $colors[$event->status->value] }}">{{ $event->status->label() }}</span>
     </div>
     <div>
-        <a href="{{ route('admin.events.edit', $event) }}" class="btn btn-outline-secondary btn-sm">Edit event</a>
+        <a href="{{ route('admin.events.attendance', $event) }}" class="btn btn-outline-primary btn-sm">Attendance</a>
         <a href="{{ route('admin.events.index') }}" class="btn btn-link btn-sm">Back to list</a>
     </div>
 </div>
@@ -23,7 +23,7 @@
         <div class="row">
             <div class="col-md-3 mb-2"><div class="text-muted small">Venue</div>{{ $event->venue }}</div>
             <div class="col-md-3 mb-2"><div class="text-muted small">Date</div>{{ $event->event_date->format('d M Y') }}</div>
-            <div class="col-md-3 mb-2"><div class="text-muted small">Time</div>{{ substr($event->start_time, 0, 5) }} - {{ substr($event->end_time, 0, 5) }}</div>
+            <div class="col-md-3 mb-2"><div class="text-muted small">Time</div>{{ substr($event->start_time, 0, 5) }} - j{{ substr($event->end_time, 0, 5) }}</div>
             <div class="col-md-3 mb-2"><div class="text-muted small">Hours needed for certificate</div>{{ (float) $event->min_hours }}</div>
         </div>
         @if ($event->description)

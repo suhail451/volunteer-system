@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AttendanceController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\EventRoleController;
 use App\Http\Controllers\Auth\LoginController;
@@ -44,4 +45,8 @@ Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('ad
     // Roles inside an event: add and delete only
     Route::post('events/{event}/roles', [EventRoleController::class, 'store'])->name('events.roles.store');
     Route::delete('roles/{role}', [EventRoleController::class, 'destroy'])->name('roles.destroy');
+
+    // Attendance: see an event's confirmed volunteers, save times for one volunteer
+    Route::get('events/{event}/attendance', [AttendanceController::class, 'index'])->name('events.attendance');
+    Route::post('signups/{signup}/attendance', [AttendanceController::class, 'store'])->name('signups.attendance');
 });
