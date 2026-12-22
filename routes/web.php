@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AttendanceController;
 use App\Http\Controllers\Admin\CertificateController as AdminCertificateController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\EventRoleController;
 use App\Http\Controllers\Auth\LoginController;
@@ -43,8 +44,8 @@ Route::get('/verify', [CertificateController::class, 'verify'])
 
 /* ---------- Admin area (admin only) ---------- */
 Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('admin.')->group(function () {
-    // Temporary placeholder, replaced by the real dashboard in the next step
-    Route::get('/', fn () => 'Admin area works')->name('dashboard');
+    // Dashboard: totals and role fill rates
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Events: list, create, save, show, edit, update, delete
     Route::resource('events', AdminEventController::class);
