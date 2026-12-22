@@ -37,11 +37,13 @@ Route::middleware('auth')->group(function () {
 /* ---------- Module D: certificates ---------- */
 Route::get('/certificates/{certificate}', [CertificateController::class, 'show'])
     ->middleware('auth')->name('certificates.show');
-// The public verify page is added in the next step
+// Public: anyone can verify a certificate number (limited to 30 checks a minute)
+Route::get('/verify', [CertificateController::class, 'verify'])
+    ->middleware('throttle:30,1')->name('verify');
 
 /* ---------- Admin area (admin only) ---------- */
 Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('admin.')->group(function () {
-    // Temporary placeholder, replaced by the real dashboard later
+    // Temporary placeholder, replaced by the real dashboard in the next step
     Route::get('/', fn () => 'Admin area works')->name('dashboard');
 
     // Events: list, create, save, show, edit, update, delete
