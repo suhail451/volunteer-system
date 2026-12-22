@@ -64,6 +64,9 @@
                                 @endif
                             </td>
                             <td class="text-end">
+                                     @if ($row['certificate'])
+                                    <a href="{{ route('certificates.show', $row['certificate']) }}" class="btn btn-sm btn-outline-secondary">View</a>
+                                @endif
                                 @if ($row['eligible'] && ! $row['certificate'])
                                     <form method="POST" action="{{ route('admin.certificates.store', [$selected, $row['user']]) }}"
                                           data-confirm="Issue a certificate to {{ $row['user']->name }}?">

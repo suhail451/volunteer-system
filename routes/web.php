@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\EventRoleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\SignupController;
 use App\Http\Middleware\EnsureUserIsAdmin;
@@ -33,7 +34,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/signups/{signup}', [SignupController::class, 'destroy'])->name('signups.destroy');
 });
 
-/* ---------- Module D: volunteer certificate page and public verify (added later) ---------- */
+/* ---------- Module D: certificates ---------- */
+Route::get('/certificates/{certificate}', [CertificateController::class, 'show'])
+    ->middleware('auth')->name('certificates.show');
+// The public verify page is added in the next step
 
 /* ---------- Admin area (admin only) ---------- */
 Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('admin.')->group(function () {

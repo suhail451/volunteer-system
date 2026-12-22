@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\SignupStatus;
+use App\Models\Attendance;
 use App\Models\EventRole;
 use App\Models\Signup;
 use App\Services\SignupService;
@@ -20,13 +21,30 @@ class SignupController extends Controller
 
     public function activity(Request $request): View
     {
-        $signups = $request->user()->signups()
+        $user = $request->user();
+
+        $signups = $user->signups()
             ->with('eventRole.event')
             ->get()
             ->sortByDesc(fn ($signup) => $signup->eventRole->event->event_date)
             ->values();
 
-        return view('my.activity', compact('signups'));
+        // Hours worked: one attendance record per signup that was marked
+        $attendances = Attendance::whereIn('signup_id', $signups->pluck('id'))
+            ->with('signup.eventRole.event')
+            ->get()
+            ->sortByDesc(fn ($attendance) => $attendance->signup->eventRole->event->event_date)
+            ->values();
+
+        $certificates = $user->certificates()->with('event')->latest('issued_at')->get();
+
+        $totalHours = (float) $attendances->sum('hours_worked');
+        $eventsAttended = $attendances
+            ->map(fn ($attendance) => $attendance->signup->eventRole->event_id)
+            ->unique()
+            ->count();
+
+        return view('my.activity', compact('signups', 'attendances', 'certificates', 'totalHours', 'eventsAttended'));
     }
 
     public function store(Request $request, EventRole $role): RedirectResponse

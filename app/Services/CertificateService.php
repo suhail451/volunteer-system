@@ -81,6 +81,17 @@ class CertificateService
         }
     }
 
+        /** Total hours one volunteer worked at one event. */
+    public function hoursFor(User $user, Event $event): float
+    {
+        return (float) Attendance::query()
+            ->join('signups', 'signups.id', '=', 'attendances.signup_id')
+            ->join('event_roles', 'event_roles.id', '=', 'signups.event_role_id')
+            ->where('signups.user_id', $user->id)
+            ->where('event_roles.event_id', $event->id)
+            ->sum('attendances.hours_worked');
+    }
+
     /** Makes a number like VC-2026-K7M2Q9XA that is not used yet. */
     private function makeNumber(): string
     {
